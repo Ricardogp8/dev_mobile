@@ -6,7 +6,7 @@ class AppProvider with ChangeNotifier {
   List<Item> _items = [];
   final DatabaseHelper _dbHelper = DatabaseHelper();
 
-  List<Item> get itens => [..._itens];
+  List<Item> get itens => [..._items];
 
   Future<void> carregaDados() async {
     _items = await _dbHelper.getItens(); 
