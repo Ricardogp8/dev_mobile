@@ -1,6 +1,6 @@
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
-import '../models/task.model.dart';
+import '../models/model.dart';
 
 class DatabaseHelper {
   static final DatabaseHelper _instance = DatabaseHelper._internal();
@@ -17,13 +17,13 @@ class DatabaseHelper {
   }
 
   Future<Database> _initDatabase() async {
-    String path = join(await getDatabasesPath(), 'tasks.db');
+    String path = join(await getDatabasesPath(), 'itens.db');
     return await openDatabase(
       path,
       version: 1,
       onCreate: (db, version) {
         return db.execute(
-          '''CREATE TABLE tasks(
+          '''CREATE TABLE itens(
             id INTEGER PRIMARY KEY AUTOINCREMENT, 
             title TEXT, 
             description TEXT, 
@@ -37,33 +37,33 @@ class DatabaseHelper {
     );
   }
 
-  Future<int> insertTask(Task task) async {
+  Future<int> insertItem(Item item) async {
     final db = await database;
-    return await db.insert('tasks', task.toMap());
+    return await db.insert('itens', item.toMap());
   }
 
-  Future<List<Task>> getTasks() async {
+  Future<List<Item>> getItens() async {
     final db = await database;
-    final List<Map<String, dynamic>> maps = await db.query('tasks');
+    final List<Map<String, dynamic>> maps = await db.query('itens');
     return List.generate(maps.length, (i) {
-      return Task.fromMap(maps[i]);
+      return Item.fromMap(maps[i]);
     });
   }
 
-  Future<int> updateTask(Task task) async {
+  Future<int> updateItem(Item item) async {
     final db = await database;
     return await db.update(
-      'tasks',
-      task.toMap(),
+      'itens',
+      item.toMap(),
       where: 'id = ?',
-      whereArgs: [task.id],
+      whereArgs: [item.id],
     );
   }
 
-  Future<int> deleteTask(int id) async {
+  Future<int> deleteItem(int id) async {
     final db = await database;
     return await db.delete(
-      'tasks',
+      'itens',
       where: 'id = ?',
       whereArgs: [id],
     );

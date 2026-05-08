@@ -1,4 +1,4 @@
-class Task {
+class Item {
   int? id;
   String title;
   String description;
@@ -7,7 +7,7 @@ class Task {
   bool isDone;
   String category;
 
-  Task({
+  Item({
     this.id,
     required this.title,
     required this.description,
@@ -29,8 +29,8 @@ class Task {
     };
   }
 
-  factory Task.fromMap(Map<String, dynamic> map) {
-    return Task(
+  factory Item.fromMap(Map<String, dynamic> map) {
+    return Item(
       id: map['id'],
       title: map['title'],
       description: map['description'],
