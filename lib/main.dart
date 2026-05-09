@@ -5,6 +5,7 @@ import 'util/rotas.dart';
 import 'telas/tela_boas_vindas.dart';
 import 'telas/tela_lista.dart';
 import 'telas/tela_detalhes.dart';
+import 'telas/tela_form.dart';
 
 
 void main() {
@@ -30,17 +31,9 @@ class MyApp extends StatelessWidget {
           Rotas.telaBoasVindas: (context) => const TelaBoasVindas(titulo: "Início"),
           Rotas.telaLista: (context) => const TelaLista(titulo: "Minha lista"),
           Rotas.telaDetalhes: (context) => const TelaDetalhes(),
+          Rotas.telaForm: (context) => const TelaForm(titulo: "Novo Item"),
         },
-        home: const Scaffold(
-          body: Center(
-            child: Text(
-              "Gerenciador\n(Aguardando telas...)",
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 20),
-            ),
-          ),
-        ),
       ),
     );
   }
-}
+}  
